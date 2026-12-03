@@ -1,7 +1,7 @@
-3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
+<H3>ENTER YOUR NAME:VISHVANANDH N</H3>
+<H3>ENTER YOUR REGISTER NO:212224240186</H3>
 <H3>EX. NO.6</H3>
-<H3>DATE:</H3>
+<H3>DATE:03/12/2026</H3>
 <H1 ALIGN =CENTER>Heart attack prediction using MLP</H1>
 <H3>Aim:</H3>  To construct a  Multi-Layer Perceptron to predict heart attack using Python
 <H3>Algorithm:</H3>
@@ -17,11 +17,58 @@ Step 9:Evaluate the model's accuracy by comparing the predicted labels (y_pred) 
 Step 10:Print the accuracy of the model.<BR>
 Step 11:Plot the error convergence during training using plt.plot() and plt.show().<BR>
 <H3>Program: </H3>
-Insert your code here
+
+
+```
+import numpy as np
+import pandas as pd
+from sklearn.neural_network import MLPClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+import matplotlib.pyplot as plt
+
+data = pd.read_csv('/content/healthcare_dataset (1).csv')
+features_to_drop = ['patient_id', 'patient_name', 'target']
+X = data.drop(columns=[col for col in features_to_drop if col in data.columns])
+
+y = data.iloc[:, -1].fillna('Healthy').values
+
+X = pd.get_dummies(X, drop_first=True)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+mlp = MLPClassifier(hidden_layer_sizes=(100, 100), max_iter=1000, random_state=42)
+training_loss = mlp.fit(X_train_scaled, y_train).loss_curve_
+y_pred = mlp.predict(X_test_scaled)
+
+accuracy = accuracy_score(y_test, y_pred)
+print("Accuracy:", accuracy)
+
+plt.plot(training_loss)
+plt.title('MLP Training Loss Convergence')
+plt.xlabel('Iteration')
+plt.ylabel('Training Loss')
+plt.show()
+
+conf_matrix = confusion_matrix(y_test, y_pred)
+classification_rep = classification_report(y_test, y_pred)
+
+print("Confusion Matrix:\n", conf_matrix)
+print("Classification Report:\n", classification_rep)
+```
 
 <H3>Output:</H3>
 
-Show your results here
+<img width="807" height="598" alt="Screenshot 2026-12-03 101023" src="https://github.com/user-attachments/assets/29600c68-2b4e-48e7-8a76-ec53fb9328cc" />
+
+
+<img width="992" height="505" alt="Screenshot 2026-12-03 101033" src="https://github.com/user-attachments/assets/f7b85c2b-7f07-4796-98f1-3ed9bce66dab" />
 
 <H3>Results:</H3>
 Thus, an ANN with MLP is constructed and trained to predict the heart attack using python.
